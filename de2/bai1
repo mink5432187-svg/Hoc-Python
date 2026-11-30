@@ -1,0 +1,13 @@
+n=int(input())
+a=list(map(int,input().split()))
+tong=sum(a)
+tb=round(tong/n,2)
+def dien(mid):
+    return 10<mid
+dem = 0
+for x in a:
+    if dien(x):
+        dem += 1
+print(tong)
+print(dem)
+print(tb)
