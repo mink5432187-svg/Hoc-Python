@@ -1,0 +1,29 @@
+n,k,L=map(int,input().split())
+a=list(map(int, input().split()))
+P=[0] * (n+1)
+for i in range(1,n+1):
+    P[i] =P[i - 1]+a[i-1]
+dem={}
+max_tong =-float('inf')
+dem_l=float('inf')
+vitri_l=-1
+vitri_r=-1
+for r in range(L,n + 1):
+    j=r-L
+    du_j=P[j]%k
+    if du_j not in dem or P[j]<=dem[du_j][0]:
+        dem[du_j]=(P[j],j)
+    du_r=P[r]%k
+    if du_r in dem:
+        min_p,x=dem[du_r]
+        dem_tong=P[r]-min_p
+        dem_len=r-x
+        if dem_tong>max_tong or (dem_tong==max_tong and dem_len<dem_l):
+            max_tong=dem_tong
+            dem_l=dem_len
+            vitri_l=x + 1
+            vitri_r=r
+if vitri_l==-1:
+    print(-1)
+else:
+    print(max_tong,vitri_l,vitri_r)
