@@ -13,5 +13,5 @@ for r in range(n):
     do_dai=r-l+1
     if do_dai>max_len:
         max_len=do_dai
-        vi_tri=l
-print(max_len,vi_tri+1)
+        vi_tri=l+1
+print(max_len,vi_tri)
